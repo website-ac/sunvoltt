@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SunVolt Solar — Professional Solar Installation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --slate:     #1a2332;
+      --slate-mid: #2c3e55;
+      --yellow:    #f5c518;
+      --yellow-dk: #d4a80e;
+      --green:     #2d7a4f;
+      --green-lt:  #e8f5ee;
+      --green-mid: #3a9960;
+      --white:     #ffffff;
+      --gray-bg:   #f7f8fa;
+      --gray-text: #6b7280;
+      --radius:    12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--slate);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; }
+
+    /* ───── NAV ───── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(26,35,50,0.96);
+      backdrop-filter: blur(8px);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800; font-size: 1.25rem; color: var(--white);
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: var(--yellow);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none; font-size: 0.9rem; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--yellow); }
+    .nav-cta {
+      background: var(--yellow); color: var(--slate);
+      padding: 9px 22px; border-radius: 50px;
+      font-weight: 700; font-size: 0.85rem;
+      text-decoration: none; transition: background .2s, transform .15s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--yellow-dk); transform: scale(1.03); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: .3s; }
+
+    /* ───── HERO ───── */
+    #hero {
+      min-height: 100vh;
+      background: var(--slate);
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 100px 5% 60px;
+    }
+    /* Signature sun-ray burst */
+    #hero::before {
+      content: '';
+      position: absolute; top: -10%; right: -5%;
+      width: 680px; height: 680px;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg, rgba(245,197,24,0.09) 20deg, transparent 40deg,
+        transparent 60deg, rgba(245,197,24,0.07) 80deg, transparent 100deg,
+        transparent 120deg, rgba(245,197,24,0.11) 140deg, transparent 160deg,
+        transparent 180deg, rgba(245,197,24,0.06) 200deg, transparent 220deg,
+        transparent 240deg, rgba(245,197,24,0.09) 260deg, transparent 280deg,
+        transparent 300deg, rgba(245,197,24,0.08) 320deg, transparent 340deg,
+        transparent 360deg
+      );
+      border-radius: 50%;
+      animation: rotateSun 40s linear infinite;
+    }
+    #hero::after {
+      content: '';
+      position: absolute; top: 5%; right: 3%;
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(245,197,24,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    @keyframes rotateSun { to { transform: rotate(360deg); } }
+
+    .hero-inner {
+      max-width: 1100px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+      position: relative; z-index: 2;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(245,197,24,0.12);
+      border: 1px solid rgba(245,197,24,0.3);
+      color: var(--yellow); padding: 6px 16px; border-radius: 50px;
+      font-size: 0.8rem; font-weight: 600; margin-bottom: 20px;
+      font-family: 'Poppins', sans-serif;
+    }
+    .hero-badge .dot { width: 8px; height: 8px; background: var(--yellow); border-radius: 50%; animation: pulse-dot 1.5s infinite; }
+    @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.8)} }
+
+    .hero-content h1 {
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      font-weight: 800; color: var(--white); line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .hero-content h1 span { color: var(--yellow); }
+    .hero-sub {
+      font-size: 1.05rem; color: rgba(255,255,255,0.72);
+      line-height: 1.7; margin-bottom: 36px; max-width: 460px;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--yellow); color: var(--slate);
+      padding: 15px 32px; border-radius: 50px;
+      font-weight: 700; font-size: 1rem;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      font-family: 'Poppins', sans-serif;
+      box-shadow: 0 4px 20px rgba(245,197,24,0.35);
+    }
+    .btn-primary:hover { background: var(--yellow-dk); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(245,197,24,0.45); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      padding: 15px 32px; border-radius: 50px;
+      font-weight: 600; font-size: 1rem;
+      text-decoration: none; border: 2px solid rgba(255,255,255,0.3);
+      transition: border-color .2s, color .2s;
+      font-family: 'Poppins', sans-serif;
+    }
+    .btn-outline:hover { border-color: var(--yellow); color: var(--yellow); }
+
+    .hero-stats {
+      display: flex; gap: 28px; margin-top: 44px; flex-wrap: wrap;
+    }
+    .stat { text-align: left; }
+    .stat-num { font-family: 'Poppins', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--yellow); }
+    .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.55); margin-top: 2px; }
+
+    /* Hero visual card */
+    .hero-visual {
+      position: relative; display: flex; justify-content: center; align-items: center;
+    }
+    .solar-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(12px);
+      border-radius: 20px; padding: 28px;
+      max-width: 340px; width: 100%;
+    }
+    .solar-card-header {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;
+    }
+    .solar-card-header h4 { color: var(--white); font-size: 0.9rem; font-weight: 600; }
+    .card-badge { background: rgba(45,122,79,0.3); color: #6ee09e; font-size: 0.72rem; font-weight: 600; padding: 4px 10px; border-radius: 50px; }
+    .savings-ring {
+      width: 140px; height: 140px; margin: 0 auto 20px;
+      position: relative; display: flex; align-items: center; justify-content: center;
+    }
+    .savings-ring svg { position: absolute; top:0; left:0; transform: rotate(-90deg); }
+    .ring-center { text-align: center; position: relative; z-index: 1; }
+    .ring-center .amount { font-family: 'Poppins', sans-serif; font-size: 1.7rem; font-weight: 800; color: var(--white); }
+    .ring-center .label { font-size: 0.7rem; color: rgba(255,255,255,0.5); }
+    .card-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.08); }
+    .card-row span:first-child { font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+    .card-row span:last-child { font-size: 0.82rem; font-weight: 600; color: var(--white); }
+    .green-text { color: #6ee09e !important; }
+
+    /* floating badge */
+    .float-badge {
+      position: absolute; bottom: -14px; right: -14px;
+      background: var(--yellow); border-radius: 14px; padding: 12px 16px;
+      display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 8px 24px rgba(245,197,24,0.4);
+    }
+    .float-badge .icon { font-size: 1.4rem; }
+    .float-badge .txt strong { display: block; font-family: 'Poppins', sans-serif; font-size: 0.82rem; font-weight: 700; color: var(--slate); }
+    .float-badge .txt span { font-size: 0.7rem; color: var(--slate-mid); }
+
+    /* ───── SECTION SHARED ───── */
+    section { padding: 88px 5%; }
+    .section-label {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--green); margin-bottom: 12px; font-family: 'Poppins', sans-serif;
+    }
+    .section-title {
+      font-size: clamp(1.7rem, 3.5vw, 2.6rem); font-weight: 800;
+      color: var(--slate); line-height: 1.2; margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1rem; color: var(--gray-text); line-height: 1.7; max-width: 540px;
+    }
+    .section-header { margin-bottom: 52px; }
+    .center { text-align: center; }
+    .center .section-sub { margin: 0 auto; }
+
+    /* ───── WHY GO SOLAR ───── */
+    #why { background: var(--gray-bg); }
+    .benefits-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .benefit-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 36px 28px; border: 1px solid #e5e7eb;
+      transition: transform .25s, box-shadow .25s;
+      position: relative; overflow: hidden;
+    }
+    .benefit-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--green), var(--yellow));
+      transform: scaleX(0); transform-origin: left; transition: transform .3s;
+    }
+    .benefit-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.09); }
+    .benefit-card:hover::before { transform: scaleX(1); }
+    .benefit-icon {
+      width: 58px; height: 58px; border-radius: 14px;
+      background: var(--green-lt);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; margin-bottom: 22px;
+    }
+    .benefit-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 12px; color: var(--slate); }
+    .benefit-card p { font-size: 0.9rem; color: var(--gray-text); line-height: 1.65; }
+    .benefit-highlight {
+      display: inline-block; margin-top: 16px;
+      background: var(--green-lt); color: var(--green);
+      font-size: 0.78rem; font-weight: 700; padding: 4px 12px; border-radius: 50px;
+    }
+
+    /* ───── CALCULATOR ───── */
+    #calculator { background: var(--slate); }
+    #calculator .section-title { color: var(--white); }
+    #calculator .section-sub { color: rgba(255,255,255,0.6); }
+    #calculator .section-label { color: var(--yellow); }
+
+    .calc-wrapper {
+      max-width: 860px; margin: 0 auto;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px; padding: 48px;
+      backdrop-filter: blur(8px);
+    }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 32px; }
+    .calc-field label {
+      display: block; font-size: 0.82rem; font-weight: 600;
+      color: rgba(255,255,255,0.6); margin-bottom: 10px; letter-spacing: .04em;
+      font-family: 'Poppins', sans-serif; text-transform: uppercase;
+    }
+    .slider-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .slider-value {
+      font-family: 'Poppins', sans-serif; font-size: 1.4rem; font-weight: 800;
+      color: var(--yellow);
+    }
+    input[type="range"] {
+      width: 100%; height: 6px; -webkit-appearance: none; appearance: none;
+      background: rgba(255,255,255,0.12); border-radius: 10px; outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--yellow); cursor: pointer;
+      border: 3px solid var(--slate);
+      box-shadow: 0 0 0 3px rgba(245,197,24,0.35);
+      transition: box-shadow .2s;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover { box-shadow: 0 0 0 6px rgba(245,197,24,0.25); }
+    .range-labels { display: flex; justify-content: space-between; font-size: 0.72rem; color: rgba(255,255,255,0.35); margin-top: 6px; }
+
+    select {
+      width: 100%;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--white); padding: 14px 18px; border-radius: 10px;
+      font-size: 0.95rem; outline: none; cursor: pointer;
+      font-family: 'Inter', sans-serif; appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='rgba(255,255,255,0.5)' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 16px center;
+      background-size: 14px;
+      transition: border-color .2s;
+    }
+    select option { background: var(--slate-mid); color: var(--white); }
+    select:focus { border-color: var(--yellow); }
+
+    .calc-extras { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 32px; }
+    .calc-check-label {
+      display: flex; align-items: center; gap: 12px;
+      cursor: pointer; color: rgba(255,255,255,0.7); font-size: 0.88rem;
+    }
+    .calc-check-label input[type="checkbox"] { display: none; }
+    .custom-check {
+      width: 20px; height: 20px; border-radius: 6px;
+      border: 2px solid rgba(255,255,255,0.2); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s, border-color .2s;
+    }
+    .calc-check-label input:checked + .custom-check { background: var(--green); border-color: var(--green); }
+    .calc-check-label input:checked + .custom-check::after { content: '✓'; color: white; font-size: 0.7rem; font-weight: 700; }
+
+    .calc-result {
+      background: linear-gradient(135deg, rgba(45,122,79,0.2), rgba(245,197,24,0.1));
+      border: 1px solid rgba(245,197,24,0.2);
+      border-radius: 16px; padding: 28px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 20px; margin-bottom: 28px;
+    }
+    .result-item { text-align: center; }
+    .result-item .r-num {
+      font-family: 'Poppins', sans-serif; font-size: 1.8rem; font-weight: 800;
+      color: var(--yellow); display: block;
+    }
+    .result-item .r-label { font-size: 0.78rem; color: rgba(255,255,255,0.5); }
+    .result-divider { width: 1px; height: 50px; background: rgba(255,255,255,0.1); }
+
+    .btn-calc {
+      width: 100%; padding: 18px; border-radius: 12px;
+      background: linear-gradient(90deg, var(--green), var(--green-mid));
+      color: var(--white); font-family: 'Poppins', sans-serif;
+      font-size: 1.05rem; font-weight: 700; border: none; cursor: pointer;
+      transition: opacity .2s, transform .15s;
+      box-shadow: 0 6px 24px rgba(45,122,79,0.4);
+      letter-spacing: .02em;
+    }
+    .btn-calc:hover { opacity: .92; transform: translateY(-2px); }
+
+    /* ───── TESTIMONIALS ───── */
+    #testimonials { background: var(--white); }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .testi-card {
+      background: var(--white); border: 1px solid #e5e7eb;
+      border-radius: var(--radius); padding: 32px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      transition: box-shadow .25s, transform .25s;
+      position: relative;
+    }
+    .testi-card:hover { box-shadow: 0 12px 36px rgba(0,0,0,0.1); transform: translateY(-4px); }
+    .quote-mark {
+      font-size: 3.5rem; line-height: 1; color: var(--green-lt);
+      font-family: Georgia, serif; position: absolute; top: 20px; right: 24px;
+    }
+    .stars { display: flex; gap: 4px; margin-bottom: 16px; }
+    .star {
+      width: 18px; height: 18px;
+      background: var(--yellow);
+      clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+    }
+    .testi-quote {
+      font-size: 0.92rem; color: var(--gray-text); line-height: 1.7;
+      margin-bottom: 24px; font-style: italic;
+    }
+    .testi-author { display: flex; align-items: center; gap: 14px; }
+    .avatar {
+      width: 50px; height: 50px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.1rem;
+      color: var(--white); flex-shrink: 0;
+    }
+    .avatar.a1 { background: linear-gradient(135deg, #2d7a4f, #3a9960); }
+    .avatar.a2 { background: linear-gradient(135deg, #1a5276, #2980b9); }
+    .avatar.a3 { background: linear-gradient(135deg, #7d3c98, #9b59b6); }
+    .author-info strong { display: block; font-size: 0.9rem; color: var(--slate); font-weight: 700; }
+    .author-info span { font-size: 0.78rem; color: var(--gray-text); }
+    .verified { display: inline-flex; align-items: center; gap: 4px; background: var(--green-lt); color: var(--green); font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 50px; margin-top: 4px; }
+
+    /* ───── CONTACT FORM ───── */
+    #contact { background: var(--gray-bg); }
+    .form-layout {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+    }
+    .form-info .section-sub { margin-bottom: 32px; }
+    .info-points { display: flex; flex-direction: column; gap: 18px; }
+    .info-point {
+      display: flex; align-items: flex-start; gap: 14px;
+    }
+    .info-point .ip-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--green-lt); display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .info-point h4 { font-size: 0.9rem; font-weight: 700; color: var(--slate); margin-bottom: 2px; }
+    .info-point p { font-size: 0.82rem; color: var(--gray-text); line-height: 1.5; }
+
+    .form-card {
+      background: var(--white); border-radius: 20px; padding: 40px;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+      border: 1px solid #e5e7eb;
+    }
+    .form-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+    .form-card > p { font-size: 0.85rem; color: var(--gray-text); margin-bottom: 28px; }
+
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block; font-size: 0.8rem; font-weight: 600;
+      color: var(--slate-mid); margin-bottom: 7px;
+      font-family: 'Poppins', sans-serif;
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%; padding: 13px 16px;
+      background: var(--gray-bg); border: 1.5px solid #e5e7eb;
+      color: var(--slate); border-radius: 10px; font-size: 0.93rem;
+      font-family: 'Inter', sans-serif; outline: none;
+      transition: border-color .2s, box-shadow .2s;
+      background-image: none;
+    }
+    .form-group select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='%236b7280' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center;
+    }
+    .form-group input:focus,
+    .form-group select:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(45,122,79,0.1); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .btn-submit {
+      width: 100%; padding: 17px; border-radius: 12px;
+      background: linear-gradient(90deg, var(--green), var(--green-mid));
+      color: var(--white); font-family: 'Poppins', sans-serif;
+      font-size: 1.05rem; font-weight: 700; border: none; cursor: pointer;
+      margin-top: 8px; letter-spacing: .02em;
+      transition: opacity .2s, transform .15s;
+      box-shadow: 0 6px 20px rgba(45,122,79,0.35);
+    }
+    .btn-submit:hover { opacity: .92; transform: translateY(-2px); }
+    .form-note { text-align: center; font-size: 0.75rem; color: var(--gray-text); margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 5px; }
+
+    /* ───── FOOTER ───── */
+    footer {
+      background: var(--slate); color: rgba(255,255,255,0.6);
+      padding: 32px 5%; text-align: center;
+      font-size: 0.83rem;
+    }
+    footer a { color: var(--yellow); text-decoration: none; }
+
+    /* ───── WHATSAPP FLOAT ───── */
+    .whatsapp-btn {
+      position: fixed; bottom: 28px; right: 28px; z-index: 999;
+      width: 60px; height: 60px; border-radius: 50%;
+      background: #25D366;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+      text-decoration: none;
+      animation: wa-pulse 2.5s ease-in-out infinite;
+      transition: transform .2s;
+    }
+    .whatsapp-btn:hover { transform: scale(1.12); animation: none; box-shadow: 0 10px 32px rgba(37,211,102,0.55); }
+    .whatsapp-btn svg { width: 32px; height: 32px; fill: white; }
+    @keyframes wa-pulse {
+      0%,100% { box-shadow: 0 6px 24px rgba(37,211,102,0.45), 0 0 0 0 rgba(37,211,102,0.4); }
+      50%      { box-shadow: 0 6px 24px rgba(37,211,102,0.45), 0 0 0 14px rgba(37,211,102,0); }
+    }
+    .wa-tooltip {
+      position: absolute; right: 72px; background: var(--slate); color: var(--white);
+      font-size: 0.8rem; font-weight: 600; white-space: nowrap;
+      padding: 7px 14px; border-radius: 8px; pointer-events: none;
+      opacity: 0; transform: translateX(6px); transition: opacity .2s, transform .2s;
+    }
+    .wa-tooltip::after { content: ''; position: absolute; right: -6px; top: 50%; transform: translateY(-50%); border: 6px solid transparent; border-right: none; border-left-color: var(--slate); }
+    .whatsapp-btn:hover .wa-tooltip { opacity: 1; transform: translateX(0); }
+
+    /* ───── MOBILE NAV ───── */
+    .mobile-menu {
+      display: none; flex-direction: column; gap: 0;
+      position: fixed; top: 64px; left: 0; right: 0; z-index: 99;
+      background: rgba(26,35,50,0.98); backdrop-filter: blur(10px);
+      padding: 0 5%;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: rgba(255,255,255,0.85); text-decoration: none;
+      font-size: 1rem; font-weight: 500; padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .mobile-menu a:last-child { border-bottom: none; color: var(--yellow); font-weight: 700; }
+
+    /* ───── RESPONSIVE ───── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { display: none; }
+      .benefits-grid { grid-template-columns: 1fr 1fr; }
+      .testi-grid { grid-template-columns: 1fr 1fr; }
+      .form-layout { grid-template-columns: 1fr; gap: 40px; }
+      .calc-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      #hero { padding-top: 84px; }
+    }
+    @media (max-width: 580px) {
+      section { padding: 64px 5%; }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .calc-extras { grid-template-columns: 1fr; }
+      .calc-wrapper { padding: 28px 20px; }
+      .calc-result { flex-direction: column; text-align: center; }
+      .result-divider { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-card { padding: 28px 20px; }
+      .hero-btns { flex-direction: column; }
+      .hero-stats { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="logo-icon">☀️</div>
+    SunVolt Solar
+  </a>
+  <ul class="nav-links">
+    <li><a href="#why">Benefits</a></li>
+    <li><a href="#calculator">Savings</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Get Free Quote</a>
+  <div class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#why" onclick="closeMobileMenu()">Benefits</a>
+  <a href="#calculator" onclick="closeMobileMenu()">Savings Calculator</a>
+  <a href="#testimonials" onclick="closeMobileMenu()">Reviews</a>
+  <a href="#contact" onclick="closeMobileMenu()">Get Free Quote →</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge"><span class="dot"></span> Pakistan's Most Trusted Solar Installers</div>
+      <h1>Take Control of<br><span>Your Energy Bills</span><br>— For Good.</h1>
+      <p class="hero-sub">SunVolt Solar connects property owners with certified installation professionals who deliver premium solar systems on time and on budget. Stop paying WAPDA. Start generating your own power.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Get My Free Quote →</a>
+        <a href="#calculator" class="btn-outline">Calculate Savings</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">2,400+</div><div class="stat-label">Installations Completed</div></div>
+        <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Customer Satisfaction</div></div>
+        <div class="stat"><div class="stat-num">25yr</div><div class="stat-label">Panel Warranty</div></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="solar-card">
+        <div class="solar-card-header">
+          <h4>Monthly Overview</h4>
+          <div class="card-badge">▲ 34% savings</div>
+        </div>
+        <div class="savings-ring">
+          <svg width="140" height="140" viewBox="0 0 140 140">
+            <circle cx="70" cy="70" r="58" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="12"/>
+            <circle cx="70" cy="70" r="58" fill="none" stroke="url(#ring-grad)" stroke-width="12"
+              stroke-dasharray="364" stroke-dashoffset="90" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="ring-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#2d7a4f"/>
+                <stop offset="100%" stop-color="#f5c518"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="ring-center">
+            <span class="amount">PKR 0</span>
+            <span class="label">Bill this month</span>
+          </div>
+        </div>
+        <div class="card-row"><span>Grid Energy Used</span><span class="green-text">0 kWh</span></div>
+        <div class="card-row"><span>Solar Generated</span><span class="green-text">+820 kWh</span></div>
+        <div class="card-row"><span>Net Exported</span><span>142 kWh</span></div>
+        <div class="card-row"><span>Annual CO₂ Saved</span><span class="green-text">3.2 tonnes</span></div>
+        <div class="float-badge">
+          <div class="icon">💰</div>
+          <div class="txt">
+            <strong>PKR 18,400 saved</strong>
+            <span>this month vs grid</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY GO SOLAR -->
+<section id="why">
+  <div class="section-header center">
+    <div class="section-label">Why Go Solar</div>
+    <h2 class="section-title">The Smart Move for<br>Every Property Owner</h2>
+    <p class="section-sub">Solar isn't just about being green — it's one of the highest-ROI investments you can make on your property today.</p>
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="benefit-icon">⚡</div>
+      <h3>Immediate Bill Savings</h3>
+      <p>Most SunVolt customers see their electricity bills drop by 80–100% from the very first month. The system pays for itself in 3–5 years, then generates free energy for 20+ years.</p>
+      <span class="benefit-highlight">Up to 100% bill elimination</span>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🏛️</div>
+      <h3>Government Incentives</h3>
+      <p>Take advantage of Pakistan's net-metering policy and federal solar subsidies. Sell surplus energy back to the grid and reduce your payback period significantly.</p>
+      <span class="benefit-highlight">Net metering available</span>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🏠</div>
+      <h3>Increase Property Value</h3>
+      <p>Homes and commercial buildings with solar installations command a 10–20% premium on the real estate market. It's an upgrade that buyers actively seek out.</p>
+      <span class="benefit-highlight">+15% avg. property value</span>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🛡️</div>
+      <h3>Energy Independence</h3>
+      <p>Say goodbye to load-shedding and WAPDA price hikes. With battery storage options, your home or business stays powered 24/7 regardless of grid outages.</p>
+      <span class="benefit-highlight">Backup power available</span>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🌱</div>
+      <h3>Eco-Friendly Impact</h3>
+      <p>A standard 10kW residential system eliminates over 3 tonnes of CO₂ per year — the equivalent of planting 150 trees annually. Build a legacy for future generations.</p>
+      <span class="benefit-highlight">3+ tonnes CO₂ offset/year</span>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🔧</div>
+      <h3>Expert Installation</h3>
+      <p>Our certified engineers handle everything: site assessment, permits, installation, and after-sales support. We use Tier-1 panels with 25-year performance warranties.</p>
+      <span class="benefit-highlight">25-year panel warranty</span>
+    </div>
+  </div>
+</section>
+
+<!-- SAVINGS CALCULATOR -->
+<section id="calculator">
+  <div class="section-header center">
+    <div class="section-label">Savings Calculator</div>
+    <h2 class="section-title" style="color:#fff;">See What You Could<br>Save This Year</h2>
+    <p class="section-sub">Adjust the inputs below to estimate your potential savings with a SunVolt Solar system.</p>
+  </div>
+
+  <div class="calc-wrapper">
+    <div class="calc-grid">
+      <div class="calc-field">
+        <label>Average Monthly Electric Bill</label>
+        <div class="slider-row">
+          <span style="font-size:.8rem;color:rgba(255,255,255,.4)">PKR</span>
+          <span class="slider-value" id="sliderVal">PKR 15,000</span>
+        </div>
+        <input type="range" id="billSlider" min="3000" max="150000" step="1000" value="15000"/>
+        <div class="range-labels"><span>PKR 3,000</span><span>PKR 150,000</span></div>
+      </div>
+      <div class="calc-field">
+        <label>Property Type</label>
+        <select id="propertyType">
+          <option value="">Select property type...</option>
+          <option value="residential">Residential — Home / Villa</option>
+          <option value="commercial">Commercial — Office / Shop</option>
+          <option value="industrial">Industrial — Factory / Warehouse</option>
+          <option value="agricultural">Agricultural — Farm</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="calc-extras">
+      <label class="calc-check-label">
+        <input type="checkbox" id="check1"/><div class="custom-check"></div>
+        Include battery backup system
+      </label>
+      <label class="calc-check-label">
+        <input type="checkbox" id="check2"/><div class="custom-check"></div>
+        Interested in net-metering
+      </label>
+      <label class="calc-check-label">
+        <input type="checkbox" id="check3"/><div class="custom-check"></div>
+        Apply for government subsidy
+      </label>
+      <label class="calc-check-label">
+        <input type="checkbox" id="check4"/><div class="custom-check"></div>
+        Need financing / installment plan
+      </label>
+    </div>
+
+    <div class="calc-result">
+      <div class="result-item">
+        <span class="r-num" id="r1">—</span>
+        <span class="r-label">Est. Annual Savings</span>
+      </div>
+      <div class="result-divider"></div>
+      <div class="result-item">
+        <span class="r-num" id="r2">—</span>
+        <span class="r-label">System Payback Period</span>
+      </div>
+      <div class="result-divider"></div>
+      <div class="result-item">
+        <span class="r-num" id="r3">—</span>
+        <span class="r-label">25-Year Total Savings</span>
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calculateSavings()">☀️ &nbsp;Calculate My Savings</button>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-header center">
+    <div class="section-label">Customer Reviews</div>
+    <h2 class="section-title">Real People,<br>Real Savings</h2>
+    <p class="section-sub">Join thousands of property owners who switched to solar with SunVolt and never looked back.</p>
+  </div>
+
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="quote-mark">"</div>
+      <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+      <p class="testi-quote">I was skeptical at first but the SunVolt team walked me through everything step by step. Installation was done in just 2 days and my very next electricity bill was PKR 400 — down from PKR 28,000. I literally couldn't believe it.</p>
+      <div class="testi-author">
+        <div class="avatar a1">AK</div>
+        <div class="author-info">
+          <strong>Ahmed Khalid</strong>
+          <span>5-Bedroom Home, Lahore</span>
+          <div class="verified">✔ Verified Customer</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="quote-mark">"</div>
+      <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+      <p class="testi-quote">Our factory's electricity bill used to be our single biggest expense — nearly PKR 4 lakh a month. After SunVolt installed our 80kW commercial system, we're saving over PKR 3.5 lakh every single month. ROI in under 3 years.</p>
+      <div class="testi-author">
+        <div class="avatar a2">SR</div>
+        <div class="author-info">
+          <strong>Sara Rehman</strong>
+          <span>Manufacturing Unit, Faisalabad</span>
+          <div class="verified">✔ Verified Customer</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="quote-mark">"</div>
+      <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+      <p class="testi-quote">Professional crew, clean workmanship, and they handled all the WAPDA net-metering paperwork for us. I now actually receive a credit on my bill every month. The whole experience was seamless from start to finish.</p>
+      <div class="testi-author">
+        <div class="avatar a3">TM</div>
+        <div class="author-info">
+          <strong>Tariq Mahmood</strong>
+          <span>Commercial Plaza, Karachi</span>
+          <div class="verified">✔ Verified Customer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section id="contact">
+  <div class="form-layout">
+    <div class="form-info">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Ready to Start Saving?<br>Let's Talk.</h2>
+      <p class="section-sub">Fill out the form and one of our solar consultants will call you within 24 hours with a custom proposal — completely free, no obligation.</p>
+      <div class="info-points">
+        <div class="info-point">
+          <div class="ip-icon">📞</div>
+          <div>
+            <h4>Free Consultation Call</h4>
+            <p>Our experts will assess your needs and design a custom solar solution.</p>
+          </div>
+        </div>
+        <div class="info-point">
+          <div class="ip-icon">📐</div>
+          <div>
+            <h4>On-Site Assessment</h4>
+            <p>We visit your property to evaluate roof orientation, shading, and load requirements.</p>
+          </div>
+        </div>
+        <div class="info-point">
+          <div class="ip-icon">📋</div>
+          <div>
+            <h4>Detailed Quote — No Hidden Costs</h4>
+            <p>Receive a transparent, itemized quote with financing options and projected ROI.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3>Get My Free Quote</h3>
+      <p>Takes under 60 seconds. Our team responds within 24 hours.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" placeholder="e.g. Ahmed Khalid" required/>
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" placeholder="+92 300 0000000" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address *</label>
+        <input type="email" placeholder="you@example.com" required/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Property Type</label>
+          <select>
+            <option value="">Select type...</option>
+            <option>Residential</option>
+            <option>Commercial</option>
+            <option>Industrial</option>
+            <option>Agricultural</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Timeframe to Install</label>
+          <select>
+            <option value="">Select timeframe...</option>
+            <option>ASAP — Within 2 weeks</option>
+            <option>1–3 Months</option>
+            <option>3–6 Months</option>
+            <option>Just Browsing</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Monthly Electric Bill (approx.)</label>
+        <input type="text" placeholder="e.g. PKR 15,000"/>
+      </div>
+
+      <button class="btn-submit" onclick="handleSubmit(event)">☀️ &nbsp;Get My Free Quote</button>
+      <p class="form-note">🔒 Your information is 100% private and secure. No spam, ever.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <strong style="color:#fff">SunVolt Solar</strong> — Pakistan's Trusted Solar Installers &nbsp;|&nbsp; <a href="tel:+923001234567">+92 300 123 4567</a> &nbsp;|&nbsp; <a href="mailto:hello@sunvoltsolar.pk">hello@sunvoltsolar.pk</a></p>
+  <p style="margin-top:8px;font-size:.75rem;">Built with ☀️ in Pakistan. All rights reserved.</p>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="whatsapp-btn" href="https://wa.me/923001234567?text=Hi%2C%20I'm%20interested%20in%20a%20free%20solar%20quote!" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <div class="wa-tooltip">Chat with us on WhatsApp</div>
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16.003 2.667C8.636 2.667 2.667 8.636 2.667 16c0 2.357.63 4.655 1.822 6.667L2.667 29.333l6.875-1.797A13.277 13.277 0 0 0 16.003 29.333c7.367 0 13.33-5.969 13.33-13.333 0-7.364-5.963-13.333-13.33-13.333zm0 24.267a11.003 11.003 0 0 1-5.617-1.535l-.4-.238-4.08 1.065 1.09-3.965-.263-.41A10.965 10.965 0 0 1 5.003 16c0-6.065 4.935-11 11-11s11 4.935 11 11-4.935 11-11 11zm6.037-8.24c-.33-.165-1.95-.96-2.252-1.07-.303-.11-.522-.165-.742.166-.22.33-.85 1.07-1.042 1.289-.192.22-.384.247-.714.082-.33-.165-1.392-.513-2.651-1.636-.98-.872-1.643-1.948-1.835-2.278-.192-.33-.02-.508.145-.673.148-.148.33-.385.495-.578.165-.193.22-.33.33-.55.11-.22.055-.413-.027-.578-.082-.165-.742-1.79-1.016-2.45-.268-.643-.54-.556-.742-.566l-.632-.01c-.22 0-.578.082-.88.413-.303.33-1.155 1.13-1.155 2.754s1.183 3.193 1.347 3.413c.165.22 2.327 3.553 5.638 4.984.788.34 1.403.543 1.882.694.79.252 1.51.216 2.078.131.634-.094 1.95-.797 2.225-1.567.275-.77.275-1.43.192-1.567-.082-.137-.302-.22-.632-.385z"/>
+  </svg>
+</a>
+
+<script>
+  // ── Hamburger / Mobile Menu ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMobileMenu() {
+    mobileMenu.classList.remove('open');
+  }
+
+  // ── Slider Update ──
+  const slider = document.getElementById('billSlider');
+  const sliderVal = document.getElementById('sliderVal');
+  slider.addEventListener('input', () => {
+    const val = parseInt(slider.value);
+    sliderVal.textContent = 'PKR ' + val.toLocaleString('en-PK');
+    // Update slider fill
+    const pct = ((val - slider.min) / (slider.max - slider.min)) * 100;
+    slider.style.background = `linear-gradient(to right, #f5c518 ${pct}%, rgba(255,255,255,0.12) ${pct}%)`;
+  });
+  // Init fill
+  slider.dispatchEvent(new Event('input'));
+
+  // ── Calculator Logic ──
+  function calculateSavings() {
+    const bill = parseInt(slider.value);
+    const annualSavings = Math.round(bill * 0.88 * 12);
+    const systemCost = Math.round(bill * 0.88 * 42);
+    const payback = (systemCost / annualSavings).toFixed(1);
+    const totalSavings = Math.round(annualSavings * 25 - systemCost);
+
+    document.getElementById('r1').textContent = 'PKR ' + annualSavings.toLocaleString('en-PK');
+    document.getElementById('r2').textContent = payback + ' Years';
+    document.getElementById('r3').textContent = 'PKR ' + totalSavings.toLocaleString('en-PK');
+
+    document.getElementById('r1').style.animation = 'none';
+    setTimeout(() => {
+      ['r1','r2','r3'].forEach(id => {
+        const el = document.getElementById(id);
+        el.style.animation = 'countUp .4s ease';
+      });
+    }, 10);
+  }
+
+  // ── Contact Form Submit ──
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target;
+    btn.textContent = '✅  Request Sent! We\'ll call you soon.';
+    btn.style.background = 'linear-gradient(90deg, #1a5c38, #2d7a4f)';
+    btn.disabled = true;
+  }
+
+  // ── Scroll-triggered fade-in ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.benefit-card, .testi-card, .info-point').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(el);
+  });
+</script>
+
+<style>
+  @keyframes countUp {
+    from { transform: scale(.85); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+  }
+</style>
+</body>
+</html>
